@@ -1,0 +1,36 @@
+@extends('layouts.app')
+
+@section('content')
+
+<div class="container mt-3">
+    <h2 class="mb-4 text-start">Créer un type de contrat</h2>
+    <a href="{{ route('type_contrats.index') }}" class="btn btn-secondary mb-3">Retour à la liste</a>
+
+    @if(session('error'))
+        <div class="alert alert-danger">{{ session('error') }}</div>
+    @endif
+    @if($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form action="{{ route('type_contrats.store') }}" method="POST">
+        @csrf
+        <div class="mb-3">
+            <label for="name" class="form-label">Nom</label>
+            <input type="text" name="name" id="name" class="form-control" value="{{ old('name') }}">
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea name="description" id="description" class="form-control">{{ old('description') }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Créer</button>
+    </form>
+</div>
+
+@endsection
